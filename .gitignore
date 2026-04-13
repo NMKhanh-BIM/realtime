@@ -1,0 +1,28 @@
+# ── NMK (C# Revit Addin) ─────────────────────────────────────────────────────
+NMK/bin/
+NMK/obj/
+NMKInstaller/NMK.bundle/Contents/
+*.user
+*.suo
+.vs/
+
+# ── NMKMobile (Expo React Native) ────────────────────────────────────────────
+NMKMobile/node_modules/
+NMKMobile/.expo/
+NMKMobile/dist/
+NMKMobile/dist-w-check/
+NMKMobile/android/
+NMKMobile/ios/
+
+# ── Environment / Secrets ────────────────────────────────────────────────────
+.env
+.env.local
+.env*.local
+*.supabase.json
+nmk.supabase.json
+
+# ── IDE / OS ─────────────────────────────────────────────────────────────────
+.cursor/
+.vscode/settings.json
+.DS_Store
+Thumbs.db

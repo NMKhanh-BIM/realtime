@@ -1,0 +1,30 @@
+<Window
+  x:Class="NMK.NMK_Window"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:local="clr-namespace:NMK"
+  mc:Ignorable="d"
+  Title="NMK_Window"
+  Height="200"
+  Width="300"
+  xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+  Name="window">
+    <Canvas x:Name="canvasRoot" Background="White">
+  <Grid>
+    <Button
+      Command="{Binding ElementName=window, Path=DataContext.CreateColumnCommand}"
+      Content="Create Column"
+      HorizontalAlignment="Center"
+      VerticalAlignment="Center"
+      Padding="10,5" />
+    <Button
+      Command="{Binding ElementName=window, Path=DataContext.CreateColumnCommand}"
+      Content="Create Column"
+      HorizontalAlignment="Center"
+      VerticalAlignment="Center"
+      Padding="10,5" />
+  </Grid>
+</Canvas>
+</Window>

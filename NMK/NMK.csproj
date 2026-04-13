@@ -1,0 +1,176 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<XamlDebuggingInformation>True</XamlDebuggingInformation>
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+		<LangVersion>latest</LangVersion>
+		<ImplicitUsings>true</ImplicitUsings>
+		<EnableDynamicLoading>true</EnableDynamicLoading>
+		<Configurations>Debug;Release;D2025;D2024;R2025;R2024;D2022;D2023;D2026;D2021;D2020</Configurations>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+	<Choose>
+		<When Condition="'$(Configuration)'=='Debug'">
+			<PropertyGroup>
+				<RevitVersion>2026</RevitVersion>
+				<TargetFramework>net80-windows</TargetFramework>
+				<DefineConstants>V2026</DefineConstants>
+			</PropertyGroup>
+			<PropertyGroup>
+				<OutputType>Library</OutputType>
+			</PropertyGroup>
+			<PropertyGroup>
+				<StartAction>Program</StartAction>
+				<StartProgram>C:\Program Files\Autodesk\Revit $(RevitVersion)\Revit.exe</StartProgram>
+			</PropertyGroup>
+		</When>
+		<When Condition="$(Configuration.Contains('22'))">
+			<PropertyGroup>
+				<DefineConstants>R22</DefineConstants>
+				<RevitVersion>2022</RevitVersion>
+				<TargetFramework>net48</TargetFramework>
+			</PropertyGroup>
+			<PropertyGroup>
+				<OutputType>Library</OutputType>
+			</PropertyGroup>
+			<PropertyGroup>
+				<StartAction>Program</StartAction>
+				<StartProgram>C:\Program Files\Autodesk\Revit $(RevitVersion)\Revit.exe</StartProgram>
+			</PropertyGroup>
+		</When>
+		<When Condition="$(Configuration.Contains('23'))">
+			<PropertyGroup>
+				<DefineConstants>R23</DefineConstants>
+				<RevitVersion>2023</RevitVersion>
+				<TargetFramework>net48</TargetFramework>
+			</PropertyGroup>
+			<PropertyGroup>
+				<OutputType>Library</OutputType>
+			</PropertyGroup>
+			<PropertyGroup>
+				<StartAction>Program</StartAction>
+				<StartProgram>C:\Program Files\Autodesk\Revit $(RevitVersion)\Revit.exe</StartProgram>
+			</PropertyGroup>
+		</When>
+		<When Condition="$(Configuration.Contains('24'))">
+			<PropertyGroup>
+				<DefineConstants>R24</DefineConstants>
+				<RevitVersion>2024</RevitVersion>
+				<TargetFramework>net48</TargetFramework>
+			</PropertyGroup>
+			<PropertyGroup>
+				<OutputType>Library</OutputType>
+			</PropertyGroup>
+			<PropertyGroup>
+				<StartAction>Program</StartAction>
+				<StartProgram>C:\Program Files\Autodesk\Revit $(RevitVersion)\Revit.exe</StartProgram>
+			</PropertyGroup>
+		</When>
+		<When Condition="$(Configuration.Contains('25'))">
+			<PropertyGroup>
+				<DefineConstants>R25</DefineConstants>
+				<RevitVersion>2025</RevitVersion>
+				<TargetFramework>net80-windows</TargetFramework>
+			</PropertyGroup>
+			<PropertyGroup>
+				<OutputType>Library</OutputType>
+			</PropertyGroup>
+			<PropertyGroup>
+				<StartAction>Program</StartAction>
+				<StartProgram>C:\Program Files\Autodesk\Revit $(RevitVersion)\Revit.exe</StartProgram>
+			</PropertyGroup>
+		</When>
+		<When Condition="$(Configuration.Contains('26'))">
+			<PropertyGroup>
+				<DefineConstants>R26</DefineConstants>
+				<RevitVersion>2026</RevitVersion>
+				<TargetFramework>net80-windows</TargetFramework>
+			</PropertyGroup>
+			<PropertyGroup>
+				<OutputType>Library</OutputType>
+			</PropertyGroup>
+			<PropertyGroup>
+				<StartAction>Program</StartAction>
+				<StartProgram>C:\Program Files\Autodesk\Revit $(RevitVersion)\Revit.exe</StartProgram>
+			</PropertyGroup>
+		</When>
+		<When Condition="$(Configuration.Contains('21'))">
+			<PropertyGroup>
+				<DefineConstants>R21</DefineConstants>
+				<RevitVersion>2021</RevitVersion>
+				<TargetFramework>net48</TargetFramework>
+			</PropertyGroup>
+			<PropertyGroup>
+				<OutputType>Library</OutputType>
+			</PropertyGroup>
+			<PropertyGroup>
+				<StartAction>Program</StartAction>
+				<StartProgram>C:\Program Files\Autodesk\Revit $(RevitVersion)\Revit.exe</StartProgram>
+			</PropertyGroup>
+		</When>
+		<When Condition="$(Configuration.Contains('20'))">
+			<PropertyGroup>
+				<DefineConstants>R20</DefineConstants>
+				<RevitVersion>2020</RevitVersion>
+				<TargetFramework>net47</TargetFramework>
+			</PropertyGroup>
+			<PropertyGroup>
+				<OutputType>Library</OutputType>
+			</PropertyGroup>
+			<PropertyGroup>
+				<StartAction>Program</StartAction>
+				<StartProgram>C:\Program Files\Autodesk\Revit $(RevitVersion)\Revit.exe</StartProgram>
+			</PropertyGroup>
+		</When>
+	</Choose>
+	<PropertyGroup Condition="$(Configuration.Contains('D'))">
+		<PlatformTarget>AnyCPU</PlatformTarget>
+		<DebugSymbols>true</DebugSymbols>
+		<DebugType>full</DebugType>
+		<Optimize>false</Optimize>
+		<OutputPath>bin\Debug\$(RevitVersion)</OutputPath>
+		<DefineConstants>DEBUG;TRACE;D$(RevitVersion)</DefineConstants>
+		<ErrorReport>prompt</ErrorReport>
+		<WarningLevel>4</WarningLevel>
+	</PropertyGroup>
+	<PropertyGroup Condition="$(Configuration.Contains('R'))">
+		<PlatformTarget>AnyCPU</PlatformTarget>
+		<OutputPath>bin\Release\$(RevitVersion)</OutputPath>
+		<DefineConstants>TRACE;R$(RevitVersion)</DefineConstants>
+		<ErrorReport>prompt</ErrorReport>
+		<WarningLevel>4</WarningLevel>
+	</PropertyGroup>
+	<ItemGroup>
+		<None Update="NMK.addin">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="nmk.supabase.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+		<PackageReference Include="Material.Icons" Version="2.4.1" />
+		<PackageReference Include="Material.Icons.WPF" Version="2.4.1" />
+		<PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.135" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="Nice3point.Revit.Api.AdWindows" Version="$(RevitVersion).*" />
+		<PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitVersion).*" />
+		<PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="$(RevitVersion).*" />
+		<PackageReference Include="Revit.Async" Version="2.1.1" />
+		<PackageReference Include="Supabase" Version="1.1.1" />
+	</ItemGroup>
+
+	 <Target Name="CopyOutputWithVersion" AfterTargets="Build;Rebuild;Debug">
+
+		<RemoveDir Directories="$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..'))\NMKInstaller\NMK.bundle\Contents\$(RevitVersion)" />
+
+		<ItemGroup>
+			<AllFiles Include="$(TargetDir)*.*" />
+		</ItemGroup>
+
+		<Copy SourceFiles="@(AllFiles)" DestinationFolder="C:\ProgramData\Autodesk\ApplicationPlugins\NMK.bundle\Contents\$(RevitVersion)\" />
+
+		<Copy SourceFiles="@(AllFiles)" DestinationFolder="$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..'))\NMKInstaller\NMK.bundle\Contents\$(RevitVersion)\" />
+	</Target> 
+</Project>

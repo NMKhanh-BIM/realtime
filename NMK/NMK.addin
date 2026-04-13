@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+	<AddIn Type="Application">
+		<Name>NMK</Name>
+		<Assembly>NMK.dll</Assembly>
+		<FullClassName>NMKTools.NMKApp</FullClassName>
+		<AddInId>62CD6969-29CD-4299-8336-476C25B5B08F</AddInId>
+		<Text>NMK</Text>
+		<VisibilityMode>AlwaysVisible</VisibilityMode>
+		<LanguageType>Unknown</LanguageType>
+		<VendorId>NMK</VendorId>
+		<VendorDescription>https://nmk.com.au/</VendorDescription>
+	</AddIn>
+</RevitAddIns>
